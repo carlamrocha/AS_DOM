@@ -1,0 +1,33 @@
+
+/* Tags coloridas */
+.tag-chip {
+  display: inline-block;
+  margin-right: 4px;
+  margin-bottom: 4px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.tag-chip .remove-tag {
+  margin-left: 4px;
+  cursor: pointer;
+}
+
+/* Tarefas */
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+.task-item .badge {
+  font-size: 0.85rem;
+}
+.completed-item {
+  background-color: #e6ffed;
+}

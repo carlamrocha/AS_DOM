@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tarefas Interativa</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Modal de boas-vindas -->
+<div class="modal fade" id="welcomeModal" tabindex="-1" aria-labelledby="welcomeModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="welcomeModalLabel">Bem-vindo(a)!🎉</h5>
+      </div>
+      <div class="modal-body">
+        <form id="name-form">
+          <div class="mb-3">
+            <label for="username" class="form-label">Digite seu nome:</label>
+            <input type="text" id="username" class="form-control" placeholder="Seu nome" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Começar</button>
+        </form>
+        <div id="welcome-message" class="d-none">
+          <p id="message-text"></p>
+          <button type="button" class="btn btn-success w-100" data-bs-dismiss="modal">Vamos começar!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="container my-4">
+  <h1 class="text-center mb-3 text-primary">Lista de Tarefas Semanal</h1>
+  <p class="text-center">Prioridades: <span class="badge bg-danger">Alta</span> <span class="badge bg-warning text-dark">Média</span> <span class="badge bg-success">Baixa</span></p>
+
+  <!-- Formulário -->
+  <form id="task-form" class="row g-3 mb-4">
+    <div class="col-md-6">
+      <input type="text" id="task-name" class="form-control" placeholder="Digite o nome da tarefa" required>
+    </div>
+    <div class="col-md-4 d-flex gap-2 align-items-center">
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="priority" id="priorityHigh" value="alta" checked>
+        <label class="form-check-label" for="priorityHigh">Alta</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="priority" id="priorityMedium" value="media">
+        <label class="form-check-label" for="priorityMedium">Média</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="priority" id="priorityLow" value="baixa">
+        <label class="form-check-label" for="priorityLow">Baixa</label>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">Adicionar</button>
+    </div>
+    <div class="col-12">
+      <input type="text" id="tag-input" class="form-control" placeholder="Adicione tags e pressione Enter">
+      <div id="tags-preview" class="mt-2"></div>
+    </div>
+  </form>
+
+  <div class="row">
+    <!-- Tarefas pendentes -->
+    <div class="col-md-6 mb-4">
+      <h4>Tarefas Pendentes</h4>
+      <ul id="pending-list" class="list-group"></ul>
+    </div>
+    <!-- Histórico de concluídas -->
+    <div class="col-md-6 mb-4">
+      <h4>Histórico de Concluídas</h4>
+      <ul id="completed-list" class="list-group"></ul>
+    </div>
+  </div>
+</main>
+
+<!-- Bootstrap JS + Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
